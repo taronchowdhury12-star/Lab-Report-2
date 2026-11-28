@@ -1,0 +1,49 @@
+#include <stdio.h>
+
+float calculateDiscount(float amt, float *rate) {
+    if (amt >= 5000) {
+        *rate = 10.0;
+        return amt * 0.10;
+    } else if (amt >= 3000) {
+        *rate = 5.0;
+        return amt * 0.05;
+    } else {
+        *rate = 0.0;
+    }
+    return 0.0;
+}
+
+float calculateFinalAmount(float amt, float disc) {
+    return amt - disc;
+}
+
+void displayReceipt(char nm[], float a, float r, float d, float f) {
+    printf("\n------ Receipt ------\n");
+    printf("Customer Name   : %s\n", nm);
+    printf("Purchase Amount : Tk %.2f\n", a);
+    printf("Discount (%.0f%%)   : Tk %.2f\n", r, d);
+    printf("Final Payable   : Tk %.2f\n", f);
+}
+
+int main(void) {
+    char name[50];
+    float amount, rate;
+
+    printf("Enter customer name: ");
+    scanf(" %[^\n]", name);
+
+    printf("Enter purchase amount: ");
+    scanf("%f", &amount);
+
+    if (amount < 0) {
+        printf("Error: Negative amount.\n");
+        return 1;
+    }
+
+    float d = calculateDiscount(amount, &rate);
+    float f = calculateFinalAmount(amount, d);
+
+    displayReceipt(name, amount, rate, d, f);
+
+    return 0;
+}

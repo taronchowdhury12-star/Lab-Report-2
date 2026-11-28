@@ -1,0 +1,52 @@
+#include <stdio.h>
+
+float calculateBill(float u) {
+    if (u <= 100) {
+        return u * 5.0;
+    }
+    if (u <= 200) {
+        return (100 * 5.0) + ((u - 100) * 6.0);
+    }
+    return (100 * 5.0) + (100 * 6.0) + ((u - 200) * 8.0);
+}
+
+float calculateVAT(float charge) {
+    return charge * 0.05;
+}
+
+void displayBill(int id, char nm[], float u, float c, float v, float tot) {
+    printf("\n------ Electricity Bill ------\n");
+    printf("Customer ID        : %d\n", id);
+    printf("Customer Name      : %s\n", nm);
+    printf("Units Consumed     : %.0f\n", u);
+    printf("Electricity Charge : Tk %.2f\n", c);
+    printf("VAT (5%%)           : Tk %.2f\n", v);
+    printf("Final Bill         : Tk %.2f\n", tot);
+}
+
+int main(void) {
+    int id;
+    char name[50];
+    float units;
+
+    printf("Enter customer ID: ");
+    scanf("%d", &id);
+
+    printf("Enter customer name: ");
+    scanf(" %[^\n]", name);
+
+    printf("Enter units consumed: ");
+    scanf("%f", &units);
+
+    if (units < 0) {
+        printf("Error: Invalid negative unit.\n");
+        return 1;
+    }
+
+    float c = calculateBill(units);
+    float v = calculateVAT(c);
+
+    displayBill(id, name, units, c, v, c + v);
+
+    return 0;
+}
